@@ -1,0 +1,1717 @@
+/* ============================================
+   MAISON ÉLÉON
+   LUXURY HOTEL & RESIDENCES
+   GLOBAL STYLESHEET
+============================================ */
+
+
+/* ============================================
+   1. RESET AND DESIGN VARIABLES
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ivory: #F5F1E8;
+    --champagne: #D7C5A3;
+    --charcoal: #272622;
+    --antique-gold: #8A785F;
+    --white: #FFFFFF;
+    --warm-stone: #E8E0D3;
+    --muted-text: #77736B;
+    --border-color: #DCD4C6;
+
+    --heading-font: Georgia, 'Times New Roman', serif;
+    --body-font: Arial, Helvetica, sans-serif;
+
+    --section-space: 100px;
+    --container-width: 1200px;
+}
+
+
+/* ============================================
+   2. GLOBAL STYLES
+============================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--ivory);
+    color: var(--charcoal);
+    font-family: var(--body-font);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+p {
+    color: var(--muted-text);
+    font-size: 15px;
+}
+
+.container {
+    width: min(90%, var(--container-width));
+    margin-inline: auto;
+}
+
+.section-space {
+    padding-block: var(--section-space);
+}
+
+.eyebrow {
+    color: var(--antique-gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+
+/* ============================================
+   3. BUTTONS AND LINKS
+============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 28px;
+
+    background: var(--antique-gold);
+    border: 1px solid var(--antique-gold);
+    color: var(--white);
+
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: all 0.35s ease;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--antique-gold);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+}
+
+.btn-outline:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--antique-gold);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    border-bottom: 1px solid var(--champagne);
+    padding-bottom: 7px;
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--charcoal);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--antique-gold);
+    outline-offset: 4px;
+}
+
+
+/* ============================================
+   4. ANNOUNCEMENT BAR
+============================================ */
+
+.announcement-bar {
+    background: var(--charcoal);
+    color: var(--champagne);
+    text-align: center;
+    padding: 9px 15px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+}
+
+
+/* ============================================
+   5. WEBSITE NAVIGATION
+============================================ */
+
+.site-header {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    z-index: 100;
+}
+
+.nav-container {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--charcoal);
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-family: var(--heading-font);
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: var(--antique-gold);
+    margin-top: 6px;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.desktop-nav a {
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+    color: var(--antique-gold);
+}
+
+.nav-reserve {
+    border: 1px solid var(--antique-gold);
+    padding: 14px 20px;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+}
+
+.nav-reserve:hover,
+.nav-reserve.active {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--white);
+}
+
+.mobile-menu {
+    display: none;
+    position: relative;
+}
+
+.mobile-menu summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 12px;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-nav {
+    position: absolute;
+    right: 0;
+    top: 45px;
+    width: 230px;
+    background: var(--ivory);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.mobile-nav a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 12px;
+}
+
+
+/* ============================================
+   6. HOMEPAGE HERO
+============================================ */
+
+.hero {
+    min-height: 690px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 100px 20px;
+
+    background-color: var(--charcoal);
+    background-image:
+        linear-gradient(
+            rgba(25, 24, 21, 0.48),
+            rgba(25, 24, 21, 0.58)
+        ),
+        url("../assets/images/hero-hotel.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: var(--white);
+}
+
+.hero-content {
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-location {
+    color: var(--champagne);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 400;
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #E5E0D7;
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 35px;
+}
+
+.hero-btn {
+    background: var(--champagne);
+    border-color: var(--champagne);
+    color: var(--charcoal);
+}
+
+.hero-btn:hover {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* ============================================
+   7. HOMEPAGE BOOKING STRIP
+============================================ */
+
+.booking-strip {
+    background: var(--white);
+    padding: 30px 5%;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+}
+
+.booking-form {
+    max-width: 1200px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    align-items: end;
+    gap: 25px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.booking-field label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--antique-gold);
+}
+
+.booking-field input,
+.booking-field select {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 0;
+    background: transparent;
+    font-family: var(--body-font);
+    color: var(--charcoal);
+}
+
+.booking-button {
+    background: var(--charcoal);
+    color: var(--white);
+    border: 1px solid var(--charcoal);
+    padding: 16px 22px;
+    cursor: pointer;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+}
+
+.booking-button:hover {
+    background: var(--antique-gold);
+    border-color: var(--antique-gold);
+}
+
+
+/* ============================================
+   8. WELCOME SECTION
+============================================ */
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 85px;
+}
+
+.welcome-image {
+    position: relative;
+}
+
+.welcome-image img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.welcome-content h2 {
+    font-size: clamp(35px, 4vw, 53px);
+    margin-bottom: 25px;
+}
+
+.welcome-content p:not(.eyebrow) {
+    margin-bottom: 18px;
+    line-height: 1.9;
+}
+
+
+/* ============================================
+   9. SECTION HEADINGS
+============================================ */
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 5vw, 52px);
+    margin-bottom: 18px;
+}
+
+.section-heading > p:last-child {
+    line-height: 1.8;
+}
+
+
+/* ============================================
+   10. ROOM PREVIEW CARDS
+============================================ */
+
+.rooms-preview {
+    background: var(--warm-stone);
+}
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.room-card {
+    background: var(--ivory);
+    overflow: hidden;
+}
+
+.room-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.room-card:hover img {
+    transform: scale(1.04);
+}
+
+.room-card-content {
+    padding: 30px;
+}
+
+.room-card-content h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.room-card-content p:not(.eyebrow) {
+    line-height: 1.8;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 50px;
+}
+
+
+/* ============================================
+   11. EXPERIENCE PREVIEW
+============================================ */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.experience-content h2 {
+    font-size: clamp(35px, 4vw, 52px);
+    margin-bottom: 25px;
+}
+
+.experience-content p:not(.eyebrow) {
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.experience-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.experience-preview .experience-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+
+/* ============================================
+   12. CLOSING SECTION
+============================================ */
+
+.closing-section {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.closing-section .eyebrow {
+    color: var(--champagne);
+}
+
+.closing-section h2 {
+    color: var(--ivory);
+    font-size: clamp(32px, 5vw, 52px);
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+
+/* ============================================
+   13. INNER PAGE HEROES
+============================================ */
+
+.page-hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+
+    background-color: var(--charcoal);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 24, 21, 0.52);
+}
+
+.page-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+}
+
+.page-hero h1 {
+    color: var(--white);
+    font-size: clamp(45px, 7vw, 72px);
+    margin-bottom: 20px;
+}
+
+.page-hero p:not(.eyebrow) {
+    color: #E5E0D7;
+    font-size: 15px;
+}
+
+.page-hero .eyebrow {
+    color: var(--champagne);
+}
+
+.rooms-hero {
+    background-image: url("../assets/images/deluxe-room.jpg");
+}
+
+.experiences-hero {
+    background-image: url("../assets/images/fine-dining.jpg");
+}
+
+
+/* ============================================
+   14. INNER PAGE INTRODUCTION
+============================================ */
+
+.page-intro {
+    text-align: center;
+}
+
+.page-intro .container {
+    max-width: 760px;
+}
+
+.page-intro h2 {
+    font-size: clamp(36px, 5vw, 55px);
+    margin-bottom: 25px;
+}
+
+.page-intro p:not(.eyebrow) {
+    line-height: 1.9;
+}
+
+
+/* ============================================
+   15. ACCOMMODATION PAGE
+============================================ */
+
+.accommodation-section {
+    padding-bottom: 100px;
+}
+
+.accommodation-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: var(--white);
+    margin-bottom: 60px;
+    min-height: 450px;
+}
+
+.accommodation-card.reverse .accommodation-image {
+    order: 2;
+}
+
+.accommodation-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    object-fit: cover;
+}
+
+.accommodation-details {
+    padding: 55px 45px;
+    align-self: center;
+}
+
+.accommodation-details h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.accommodation-details > p:not(.eyebrow) {
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.amenities {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.amenities li {
+    font-size: 12px;
+    color: var(--muted-text);
+}
+
+.amenities li::before {
+    content: "— ";
+    color: var(--antique-gold);
+}
+
+.room-price {
+    display: flex;
+    flex-direction: column;
+    margin: 25px 0;
+}
+
+.room-price strong {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.room-price span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted-text);
+}
+
+
+/* ============================================
+   16. EXPERIENCES PAGE
+============================================ */
+
+.experience-detail .experience-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.experience-detail .experience-grid.reverse {
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+.experience-detail .reverse .experience-image {
+    order: 2;
+}
+
+.experience-detail .experience-image img {
+    height: 480px;
+}
+
+.soft-section {
+    background: var(--warm-stone);
+}
+
+.private-experiences {
+    background: var(--white);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.feature-card {
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    min-height: 230px;
+}
+
+.feature-card span {
+    font-family: var(--heading-font);
+    font-size: 26px;
+    color: var(--antique-gold);
+}
+
+.feature-card h3 {
+    font-size: 24px;
+    margin: 20px 0 12px;
+}
+
+.feature-card p {
+    line-height: 1.8;
+}
+
+
+/* ============================================
+   17. RESERVATION PAGE
+============================================ */
+
+.reservation-hero {
+    background: var(--warm-stone);
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.reservation-hero h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    margin-bottom: 20px;
+}
+
+.reservation-hero p:not(.eyebrow) {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.reservation-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.form-heading {
+    margin-bottom: 45px;
+}
+
+.form-heading h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.form-heading p:not(.eyebrow) {
+    line-height: 1.8;
+}
+
+.form-section {
+    border-top: 1px solid var(--border-color);
+    padding: 30px 0;
+}
+
+.form-section h3 {
+    font-family: var(--body-font);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    font-size: 11px;
+    color: var(--charcoal);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--white);
+    font-family: var(--body-font);
+    font-size: 12px;
+    color: var(--charcoal);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.form-consent input {
+    margin-top: 4px;
+    accent-color: var(--antique-gold);
+}
+
+.form-consent label {
+    font-size: 11px;
+    color: var(--muted-text);
+}
+
+.submit-button {
+    width: 100%;
+    cursor: pointer;
+    font-family: var(--body-font);
+}
+
+.prototype-note {
+    font-size: 11px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.reservation-sidebar {
+    background: var(--white);
+}
+
+.sidebar-image img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+
+.sidebar-content {
+    padding: 30px;
+}
+
+.sidebar-content h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.sidebar-content > p:not(.eyebrow) {
+    line-height: 1.8;
+}
+
+.sidebar-detail {
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-detail span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--antique-gold);
+}
+
+.sidebar-detail strong {
+    font-size: 12px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   18. WEBSITE FOOTER
+============================================ */
+
+.site-footer {
+    background: var(--charcoal);
+    color: var(--ivory);
+    padding-top: 70px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 55px;
+}
+
+.footer-brand h2 {
+    font-family: var(--heading-font);
+    font-size: 27px;
+    letter-spacing: 2px;
+    font-weight: 400;
+}
+
+.footer-brand p {
+    color: var(--champagne);
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+}
+
+.footer-brand span {
+    display: block;
+    margin-top: 25px;
+    color: #BDB8AF;
+    font-family: var(--heading-font);
+    font-style: italic;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    font-family: var(--body-font);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--champagne);
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #D4D0C8;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--champagne);
+}
+
+.footer-contact p {
+    color: #D4D0C8;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #49463F;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #BDB8AF;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ============================================
+   19. TABLET RESPONSIVENESS
+============================================ */
+
+@media (max-width: 850px) {
+
+    .nav-container {
+        min-height: 85px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .nav-reserve {
+        margin-left: auto;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .welcome-grid {
+        gap: 40px;
+    }
+
+    .accommodation-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reservation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-sidebar {
+        max-width: 600px;
+    }
+}
+
+
+/* ============================================
+   20. MOBILE RESPONSIVENESS
+============================================ */
+
+@media (max-width: 650px) {
+
+    :root {
+        --section-space: 65px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .nav-reserve {
+        display: none;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 80px 20px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        font-size: 8px;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .booking-button {
+        grid-column: 1 / -1;
+    }
+
+    .welcome-grid,
+    .experience-grid,
+    .experience-preview .experience-grid,
+    .experience-detail .experience-grid,
+    .experience-detail .experience-grid.reverse {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .welcome-image img {
+        height: 350px;
+    }
+
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .room-card img {
+        height: 280px;
+    }
+
+    .experience-image img {
+        height: 350px;
+    }
+
+    .accommodation-card {
+        grid-template-columns: 1fr;
+    }
+
+    .accommodation-card.reverse .accommodation-image,
+    .experience-detail .reverse .experience-image {
+        order: 0;
+    }
+
+    .accommodation-image img {
+        min-height: 300px;
+        height: 300px;
+    }
+
+    .accommodation-details {
+        padding: 35px 25px;
+    }
+
+    .accommodation-details h2 {
+        font-size: 32px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* ============================================
+   21. SMALL MOBILE SCREENS
+============================================ */
+
+@media (max-width: 380px) {
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-button {
+        grid-column: auto;
+    }
+
+    .amenities {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ============================================
+   22. REDUCED MOTION ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+/* =================================
+   RESERVATION FORM - TYPOGRAPHY
+================================= */
+
+.reservation-form input:not([type="checkbox"]),
+.reservation-form select,
+.reservation-form textarea {
+    font-family: inherit;
+    font-size: 17px;
+    padding: 15px 16px;
+    line-height: 1.5;
+}
+
+/* Make placeholder text easier to read */
+.reservation-form input::placeholder,
+.reservation-form textarea::placeholder {
+    font-size: 16px;
+    opacity: 0.75;
+}
+
+/* Improve form labels */
+.reservation-form label {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Comfortable typing area */
+.reservation-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* Improve focus visibility */
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+    outline: 2px solid #b99a63;
+    outline-offset: 2px;
+}
+/* =========================================
+   MAISON ÉLÉON - CONFIRMATION EXPERIENCE
+========================================= */
+
+.confirmation-page {
+    min-height: 100vh;
+    background: #f5f2eb;
+    color: #292820;
+    display: flex;
+    flex-direction: column;
+}
+
+.confirmation-header {
+    padding: 32px 6%;
+    text-align: center;
+    border-bottom: 1px solid rgba(150, 130, 90, 0.2);
+}
+
+.confirmation-logo {
+    display: inline-block;
+    color: #292820;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 5px;
+}
+
+.confirmation-logo span {
+    display: block;
+    margin-top: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.confirmation-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 75px 20px;
+}
+
+.confirmation-card {
+    width: 100%;
+    max-width: 720px;
+    padding: 65px 55px;
+    background: #fffefa;
+    text-align: center;
+    border: 1px solid #e4dccb;
+    box-shadow: 0 20px 65px rgba(50, 40, 20, 0.06);
+}
+
+.confirmation-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #b49a68;
+    border-radius: 50%;
+    color: #a58a58;
+    font-size: 27px;
+}
+
+.confirmation-eyebrow {
+    color: #a58a58;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.confirmation-card h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.confirmation-divider {
+    width: 65px;
+    height: 1px;
+    background: #b49a68;
+    margin: 0 auto 25px;
+}
+
+.confirmation-message {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    color: #706d64;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.confirmation-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 18px;
+    background: #f4f1e8;
+    color: #756343;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #9b895f;
+    border-radius: 50%;
+}
+
+.confirmation-note {
+    color: #89857c;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.confirmation-button {
+    display: inline-block;
+    padding: 17px 30px;
+    background: #292820;
+    color: #fffefa;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: background 0.3s ease;
+}
+
+.confirmation-button:hover {
+    background: #a58a58;
+}
+
+.confirmation-footer-text {
+    margin-top: 38px;
+    color: #a58a58;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+}
+
+.confirmation-bottom {
+    padding: 24px 15px;
+    text-align: center;
+    color: #888174;
+    font-size: 9px;
+    letter-spacing: 2px;
+    border-top: 1px solid rgba(150, 130, 90, 0.2);
+}
+
+@media (max-width: 600px) {
+    .confirmation-card {
+        padding: 45px 22px;
+    }
+
+    .confirmation-header {
+        padding: 25px 15px;
+    }
+
+    .confirmation-logo {
+        font-size: 21px;
+    }
+
+    .confirmation-status {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+/* ==========================================
+   MAISON ÉLÉON - PREMIUM BOOKING SUMMARY
+========================================== */
+
+.confirmation-card {
+    max-width: 780px;
+    padding: 55px 50px;
+}
+
+.booking-reference {
+    margin: 35px 0;
+    padding: 25px;
+    background: #f4f0e7;
+    border: 1px solid #e3dac8;
+}
+
+.booking-reference p,
+.stay-heading p,
+.details-heading {
+    color: #a58a58;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.booking-reference h2 {
+    margin: 12px 0;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+    color: #292820;
+}
+
+.booking-reference button {
+    border: none;
+    background: transparent;
+    color: #9b8051;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.stay-details,
+.guest-details {
+    margin-top: 35px;
+    text-align: left;
+}
+
+.stay-heading h2 {
+    margin: 10px 0 20px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.confirmation-room-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+.stay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid #e6dfd1;
+    border-left: 1px solid #e6dfd1;
+}
+
+.stay-item {
+    padding: 20px;
+    border-right: 1px solid #e6dfd1;
+    border-bottom: 1px solid #e6dfd1;
+}
+
+.stay-item span,
+.stay-item small {
+    display: block;
+    color: #8c8578;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.stay-item strong {
+    display: block;
+    margin: 10px 0;
+    color: #292820;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.guest-details {
+    padding: 25px;
+    background: #f8f6f0;
+}
+
+.guest-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e8e1d5;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.guest-detail-row:last-child {
+    border-bottom: none;
+}
+
+.guest-detail-row span {
+    color: #817968;
+}
+
+.guest-detail-row strong {
+    color: #292820;
+    text-align: right;
+}
+
+.reservation-status-panel {
+    margin: 30px 0;
+    padding: 25px;
+    text-align: left;
+    border: 1px solid #d9cfbd;
+}
+
+.reservation-status-panel span {
+    display: block;
+    color: #9b8051;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.reservation-status-panel strong {
+    display: block;
+    margin: 12px 0;
+    color: #6e684e;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.reservation-status-panel p {
+    color: #817968;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .confirmation-card {
+        padding: 35px 18px;
+    }
+
+    .confirmation-room-image {
+        height: 190px;
+    }
+
+    .stay-item {
+        padding: 14px 10px;
+    }
+
+    .stay-item strong {
+        font-size: 15px;
+    }
+
+    .guest-detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .guest-detail-row strong {
+        text-align: left;
+    }
+
+    .booking-reference h2 {
+        font-size: 21px;
+    }
+}
+/* RESERVATION CONFIRMATION ACTIONS */
+
+.confirmation-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.confirmation-actions button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.confirmation-home-button {
+    color: #8b754e;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 12px;
+}
+
+/* PROFESSIONAL PRINT / PDF LAYOUT */
+
+@media print {
+
+    body.confirmation-page {
+        background: white !important;
+        color: #292820 !important;
+    }
+
+    .confirmation-header,
+    .confirmation-bottom,
+    .confirmation-actions,
+    #copyReference {
+        display: none !important;
+    }
+
+    .confirmation-main {
+        padding: 0 !important;
+    }
+
+    .confirmation-card {
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 20px !important;
+    }
+
+    .confirmation-room-image {
+        max-height: 220px;
+        object-fit: cover;
+    }
+
+    .stay-details,
+    .guest-details,
+    .reservation-status-panel,
+    .booking-reference {
+        break-inside: avoid;
+    }
+}

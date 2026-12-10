@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan your stay and submit a reservation enquiry at Maison Éléon.">
+    <title>Reservations | Maison Éléon</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        A NEW STANDARD OF LUXURY ON THE CÔTE D'AURELIA
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <span class="brand-name">MAISON ÉLÉON</span>
+                <span class="brand-subtitle">HOTEL & RESIDENCES</span>
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html">The Hotel</a>
+                <a href="rooms.html">Rooms & Suites</a>
+                <a href="experiences.html">Experiences</a>
+            </nav>
+
+            <a href="reservation.html" class="nav-reserve active">
+                RESERVE YOUR STAY
+            </a>
+
+            <details class="mobile-menu">
+                <summary>MENU</summary>
+                <nav class="mobile-nav">
+                    <a href="index.html">The Hotel</a>
+                    <a href="rooms.html">Rooms & Suites</a>
+                    <a href="experiences.html">Experiences</a>
+                    <a href="reservation.html">Reservations</a>
+                </nav>
+            </details>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PAGE HERO -->
+        <section class="reservation-hero">
+            <div class="container">
+                <p class="eyebrow">YOUR JOURNEY BEGINS HERE</p>
+                <h1>Reservations</h1>
+                <p>
+                    Begin planning your stay at Maison Éléon.
+                    We look forward to welcoming you.
+                </p>
+            </div>
+        </section>
+
+        <!-- RESERVATION FORM -->
+        <section class="reservation-section section-space">
+            <div class="container reservation-layout">
+
+                <div class="reservation-form-container">
+
+                    <div class="form-heading">
+                        <p class="eyebrow">PLAN YOUR VISIT</p>
+                        <h2>Reservation Enquiry</h2>
+                        <p>
+                            Please provide your preferred dates
+                            and details below.
+                        </p>
+                    </div>
+
+                    <form id="maisonReservationForm"
+      action="https://formspree.io/f/xqppnbra"
+      method="POST"
+      class="reservation-form">
+
+    <input type="hidden" name="_subject"
+           value="New MAISON ÉLÉON Reservation Enquiry">
+
+                        <div class="form-section">
+                            <h3>01 — YOUR STAY</h3>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="checkin">Check-in date</label>
+                                    <input type="date"
+                                           id="checkin"
+                                           name="checkin"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="checkout">Check-out date</label>
+                                    <input type="date"
+                                           id="checkout"
+                                           name="checkout"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="adults">Adults</label>
+                                    <select id="adults" name="adults" required>
+                                        <option value="1">1 Adult</option>
+                                        <option value="2" selected>2 Adults</option>
+                                        <option value="3">3 Adults</option>
+                                        <option value="4">4 Adults</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="children">Children</label>
+                                    <select id="children" name="children">
+                                        <option value="0" selected>0 Children</option>
+                                        <option value="1">1 Child</option>
+                                        <option value="2">2 Children</option>
+                                        <option value="3">3 Children</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="room">Preferred accommodation</label>
+                                    <select id="room" name="room" required>
+                                        <option value="">Select a room category</option>
+                                        <option value="deluxe">Deluxe Room</option>
+                                        <option value="executive">Executive Room</option>
+                                        <option value="junior-suite">Junior Suite</option>
+                                        <option value="presidential">Presidential Suite</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>02 — GUEST INFORMATION</h3>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="firstname">First name</label>
+                                    <input type="text"
+                                           id="firstname"
+                                           name="firstname"
+                                           placeholder="Your first name"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lastname">Last name</label>
+                                    <input type="text"
+                                           id="lastname"
+                                           name="lastname"
+                                           placeholder="Your last name"
+                                           required>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="email">Email address</label>
+                                    <input type="email"
+                                           id="email"
+                                           name="email"
+                                           placeholder="you@example.com"
+                                           required>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="phone">Telephone number</label>
+                                    <input type="tel"
+                                           id="phone"
+                                           name="phone"
+                                           placeholder="+234 000 000 0000">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>03 — SPECIAL REQUESTS</h3>
+
+                            <div class="form-group full-width">
+                                <label for="requests">
+                                    Additional information
+                                </label>
+
+                                <textarea id="requests"
+                                          name="requests"
+                                          rows="5"
+                                          placeholder="Tell us about any special arrangements or preferences..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-consent">
+                            <input type="checkbox"
+                                   id="consent"
+                                   name="consent"
+                                   required>
+
+                            <label for="consent">
+                                I confirm that the information provided
+                                is accurate.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn submit-button">
+                            SUBMIT RESERVATION ENQUIRY
+                        </button>
+
+                    </form>
+
+    <p class="prototype-note">
+    Your enquiry will be securely submitted to our reservations team.
+    Submission does not constitute a confirmed booking.
+</p>
+
+                </div>
+
+                <!-- SIDE INFORMATION -->
+                <aside class="reservation-sidebar">
+
+                    <div class="sidebar-image">
+                        <img src="assets/images/hotel-lobby.jpg"
+                             alt="Maison Éléon lobby">
+                    </div>
+
+                    <div class="sidebar-content">
+                        <p class="eyebrow">MAISON ÉLÉON</p>
+                        <h2>Your stay, our pleasure.</h2>
+
+                        <p>
+                            From your first enquiry to the final
+                            moments of your visit, every detail
+                            is an opportunity to make your stay special.
+                        </p>
+
+                        <div class="sidebar-detail">
+                            <span>DESTINATION</span>
+                            <strong>French Riviera, France</strong>
+                        </div>
+
+                        <div class="sidebar-detail">
+                            <span>RESERVATION ENQUIRIES</span>
+                            <strong>
+    <a href="mailto:valentineokoye2008@gmail.com">
+        valentineokoye2008@gmail.com
+    </a>
+</strong>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+ <!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container footer-grid">
+
+        <div class="footer-brand">
+            <h2>MAISON ÉLÉON</h2>
+            <p>HOTEL &amp; RESIDENCES</p>
+            <span>A world apart. An experience beyond.</span>
+        </div>
+
+        <div class="footer-links">
+            <h3>EXPLORE</h3>
+            <a href="index.html">The Hotel</a>
+            <a href="rooms.html">Rooms &amp; Suites</a>
+            <a href="experiences.html">Experiences</a>
+            <a href="reservation.html">Reservations</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>THE DESTINATION</h3>
+            <p>French Riviera, France</p>
+            <p>
+                <a href="mailto:valentineokoye2008@gmail.com">
+                    valentineokoye2008@gmail.com
+                </a>
+            </p>
+            <p>Reservations &amp; General Enquiries</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 MAISON ÉLÉON. ALL RIGHTS RESERVED.</p>
+        <p>A LUXURY HOSPITALITY CONCEPT.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("maisonReservationForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const submitButton = form.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
+        const originalText = submitButton
+            ? (submitButton.textContent || submitButton.value)
+            : "";
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            if (submitButton.tagName === "INPUT") {
+                submitButton.value = "SUBMITTING...";
+            } else {
+                submitButton.textContent = "SUBMITTING...";
+            }
+        }
+
+        try {
+
+            const formData = new FormData(form);
+
+            const reservation = Object.fromEntries(formData.entries());
+
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            const responseText = await response.text();
+
+if (!response.ok) {
+    console.error(
+        "Formspree error:",
+        response.status,
+        responseText
+    );
+
+    throw new Error(
+        "Formspree error (" +
+        response.status +
+        "): " +
+        responseText
+    );
+}
+
+            const reference =
+                "ME-" +
+                new Date().getFullYear() +
+                "-" +
+                Date.now().toString().slice(-8);
+
+            reservation.reference = reference;
+            reservation.submittedAt = new Date().toISOString();
+            reservation.status = "Awaiting hotel review";
+
+            sessionStorage.setItem(
+                "maisonReservation",
+                JSON.stringify(reservation)
+            );
+
+            window.location.href = "confirmation.html";
+
+        } catch (error) {
+
+            alert(error.message);
+
+            if (submitButton) {
+                submitButton.disabled = false;
+
+                if (submitButton.tagName === "INPUT") {
+                    submitButton.value = originalText;
+                } else {
+                    submitButton.textContent = originalText;
+                }
+            }
+
+            console.error(error);
+        }
+
+    });
+
+});
+</script>
+</body>
+</html>

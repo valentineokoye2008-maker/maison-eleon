@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Your MAISON ÉLÉON reservation enquiry summary.">
+
+    <title>Reservation Summary | MAISON ÉLÉON</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="confirmation-page">
+
+<header class="confirmation-header">
+    <a href="index.html" class="confirmation-logo">
+        MAISON ÉLÉON
+        <span>HOTEL &amp; RESIDENCES</span>
+    </a>
+</header>
+
+<main class="confirmation-main">
+
+    <section class="confirmation-card">
+
+        <div class="confirmation-icon">✓</div>
+
+        <p class="confirmation-eyebrow">
+            MAISON ÉLÉON · PRIVATE RESERVATIONS
+        </p>
+
+        <h1 id="guestGreeting">
+            Your enquiry has been received.
+        </h1>
+
+        <div class="confirmation-divider"></div>
+
+        <p class="confirmation-message" id="confirmationMessage">
+            Thank you for considering MAISON ÉLÉON.
+            Your reservation enquiry is being prepared.
+        </p>
+
+        <div class="confirmation-status">
+            <span class="status-dot"></span>
+            ENQUIRY SUCCESSFULLY SUBMITTED
+        </div>
+
+        <div class="booking-reference">
+            <p>YOUR ENQUIRY REFERENCE</p>
+            <h2 id="bookingReference">ME-XXXXXXXX</h2>
+            <button type="button" id="copyReference">
+                COPY REFERENCE
+            </button>
+        </div>
+
+        <div class="stay-details">
+
+            <div class="stay-heading">
+                <p>YOUR STAY</p>
+                <h2 id="roomName">Your selected accommodation</h2>
+            </div>
+
+            <img
+                id="roomImage"
+                src="assets/images/hotel-lobby.jpg"
+                alt="MAISON ÉLÉON accommodation"
+                class="confirmation-room-image"
+            >
+
+            <div class="stay-grid">
+
+                <div class="stay-item">
+                    <span>CHECK-IN</span>
+                    <strong id="checkinDate">—</strong>
+                    <small>From 3:00 PM</small>
+                </div>
+
+                <div class="stay-item">
+                    <span>CHECK-OUT</span>
+                    <strong id="checkoutDate">—</strong>
+                    <small>Until 11:00 AM</small>
+                </div>
+
+                <div class="stay-item">
+                    <span>NUMBER OF NIGHTS</span>
+                    <strong id="nightCount">—</strong>
+                </div>
+
+                <div class="stay-item">
+                    <span>GUESTS</span>
+                    <strong id="guestCount">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="guest-details">
+
+            <p class="details-heading">GUEST INFORMATION</p>
+
+            <div class="guest-detail-row">
+                <span>Guest name</span>
+                <strong id="guestName">—</strong>
+            </div>
+
+            <div class="guest-detail-row">
+                <span>Email address</span>
+                <strong id="guestEmail">—</strong>
+            </div>
+
+            <div class="guest-detail-row">
+                <span>Telephone</span>
+                <strong id="guestPhone">—</strong>
+            </div>
+
+            <div class="guest-detail-row">
+                <span>Submitted</span>
+                <strong id="submittedDate">—</strong>
+            </div>
+
+        </div>
+
+        <div class="reservation-status-panel">
+            <span>RESERVATION STATUS</span>
+            <strong>Awaiting hotel review</strong>
+            <p>
+                Your enquiry has been received. Our reservations team
+                will review availability and contact you with the next steps.
+                Your stay is not confirmed until the hotel approves it.
+            </p>
+        </div>
+
+        <div class="confirmation-actions">
+
+    <button type="button"
+            class="confirmation-button"
+            onclick="window.print()">
+        DOWNLOAD / PRINT CONFIRMATION
+    </button>
+
+    <a href="index.html" class="confirmation-home-button">
+        RETURN TO THE HOTEL
+    </a>
+
+</div>
+
+        <p class="confirmation-footer-text">
+            A world apart. An experience beyond.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="confirmation-bottom">
+    FRENCH RIVIERA, FRANCE · © 2026 MAISON ÉLÉON
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const savedData = sessionStorage.getItem("maisonReservation");
+
+    if (!savedData) {
+        document.getElementById("confirmationMessage").textContent =
+            "No recent reservation details were found. " +
+            "Please return to our reservations page to submit an enquiry.";
+
+        return;
+    }
+
+    const booking = JSON.parse(savedData);
+
+    function getValue(key) {
+        return booking[key] ? String(booking[key]).trim() : "";
+    }
+
+    function show(id, value) {
+        document.getElementById(id).textContent = value || "Not provided";
+    }
+
+    const firstName = getValue("firstname");
+    const lastName = getValue("lastname");
+    const fullName = (firstName + " " + lastName).trim();
+
+    show(
+        "guestGreeting",
+        firstName ? "Thank you, " + firstName + "." :
+        "Your enquiry has been received."
+    );
+
+    show(
+        "confirmationMessage",
+        "Thank you for considering MAISON ÉLÉON, " +
+        (firstName || "valued guest") +
+        ". Your stay details are presented below. " +
+        "Our reservations team looks forward to assisting you."
+    );
+
+    show("bookingReference", booking.reference);
+    show("guestName", fullName);
+    show("guestEmail", getValue("_replyto") || getValue("email"));
+    show("guestPhone", getValue("phone"));
+
+    const room = getValue("room") || "Selected accommodation";
+    show("roomName", room);
+
+    const roomImages = {
+        "deluxe": "assets/images/deluxe-room.jpg",
+        "executive": "assets/images/executive-room.jpg",
+        "junior": "assets/images/junior-suite.jpg",
+        "presidential": "assets/images/presidential-suite.jpg"
+    };
+
+    const roomKey = room.toLowerCase();
+
+    let imagePath = "assets/images/hotel-lobby.jpg";
+
+    for (const key in roomImages) {
+        if (roomKey.includes(key)) {
+            imagePath = roomImages[key];
+            break;
+        }
+    }
+
+    document.getElementById("roomImage").src = imagePath;
+    document.getElementById("roomImage").alt = room;
+
+    const checkin = getValue("checkin");
+    const checkout = getValue("checkout");
+
+    function formatDate(value) {
+        if (!value) return "Not provided";
+
+        const date = new Date(value + "T12:00:00");
+
+        if (isNaN(date.getTime())) return value;
+
+        return date.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    show("checkinDate", formatDate(checkin));
+    show("checkoutDate", formatDate(checkout));
+
+    if (checkin && checkout) {
+        const start = new Date(checkin + "T12:00:00");
+        const end = new Date(checkout + "T12:00:00");
+
+        const nights = Math.round(
+            (end - start) / (1000 * 60 * 60 * 24)
+        );
+
+        show(
+            "nightCount",
+            nights > 0 ? nights + (nights === 1 ? " night" : " nights") :
+            "Dates to be reviewed"
+        );
+    } else {
+        show("nightCount", "To be confirmed");
+    }
+
+    const adults = Number(getValue("adults")) || 0;
+    const children = Number(getValue("children")) || 0;
+    const totalGuests = adults + children;
+
+    show(
+        "guestCount",
+        totalGuests + (totalGuests === 1 ? " guest" : " guests") +
+        " (" + adults + " adults, " + children + " children)"
+    );
+
+    if (booking.submittedAt) {
+        show(
+            "submittedDate",
+            new Date(booking.submittedAt).toLocaleString("en-GB")
+        );
+    }
+
+    document.getElementById("copyReference").addEventListener(
+        "click",
+        async function () {
+            try {
+                await navigator.clipboard.writeText(booking.reference);
+                this.textContent = "COPIED!";
+            } catch (error) {
+                this.textContent = "COPY UNAVAILABLE";
+            }
+        }
+    );
+
+});
+</script>
+
+</body>
+</html>
